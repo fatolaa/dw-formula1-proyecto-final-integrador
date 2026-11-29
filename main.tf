@@ -14,3 +14,9 @@ terraform {
 provider "azurerm" {
   features {}
 }
+
+# 1. Grupo de recursos
+resource "azurerm_resource_group" "rg" {
+  name     = "gr-ucb-formula1"
+  location = var.location
+}
