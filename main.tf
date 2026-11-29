@@ -38,3 +38,19 @@ resource "azurerm_storage_container" "raw" {
   storage_account_name  = azurerm_storage_account.storage.name
   container_access_type = "private"
 }
+
+# Archivos CSV de origen (solo los necesarios para el modelo)
+locals {
+  archivos_raw = fileset(path.module, "data/*.csv")
+}
+
+resource "azurerm_storage_blob" "raw_files" {
+  for_each = local.archivos_raw
+
+  name                   = each.value
+  storage_account_name   = azurerm_storage_account.storage.name
+  storage_container_name = azurerm_storage_container.raw.name
+  type                   = "Block"
+  source                 = "${path.module}/${each.value}"
+  content_type           = "text/csv"
+}
