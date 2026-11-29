@@ -73,3 +73,14 @@ resource "azurerm_mssql_firewall_rule" "allow_azure_services" {
   start_ip_address = "0.0.0.0"
   end_ip_address   = "0.0.0.0"
 }
+
+# Base de datos del data warehouse (bronze, silver y gold en la misma base)
+resource "azurerm_mssql_database" "dw" {
+  name                        = "dw_formula_1"
+  server_id                   = azurerm_mssql_server.sql_server.id
+  collation                   = "SQL_Latin1_General_CP1_CI_AS"
+  sku_name                    = "GP_S_Gen5_1"
+  max_size_gb                 = 32
+  min_capacity                = 0.5
+  auto_pause_delay_in_minutes = 60
+}
