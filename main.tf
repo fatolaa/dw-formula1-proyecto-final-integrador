@@ -95,3 +95,11 @@ resource "azurerm_data_factory" "adf" {
     type = "SystemAssigned"
   }
 }
+
+# Regla para poder entrar al servidor desde mi PC (editor de consultas del portal y SSMS)
+resource "azurerm_mssql_firewall_rule" "mi_ip" {
+  name             = "mi-ip-casa"
+  server_id        = azurerm_mssql_server.sql_server.id
+  start_ip_address = "177.222.101.151"
+  end_ip_address   = "177.222.101.151"
+}
