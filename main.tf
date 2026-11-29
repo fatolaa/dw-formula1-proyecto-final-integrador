@@ -84,3 +84,14 @@ resource "azurerm_mssql_database" "dw" {
   min_capacity                = 0.5
   auto_pause_delay_in_minutes = 60
 }
+
+# 4. Azure Data Factory (orquestacion de bronze, silver y gold)
+resource "azurerm_data_factory" "adf" {
+  name                = "adf-ucb-formula1-us-${var.sufijo}"
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
+
+  identity {
+    type = "SystemAssigned"
+  }
+}
