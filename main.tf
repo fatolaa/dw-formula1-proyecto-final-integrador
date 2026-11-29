@@ -54,3 +54,14 @@ resource "azurerm_storage_blob" "raw_files" {
   source                 = "${path.module}/${each.value}"
   content_type           = "text/csv"
 }
+
+# 3. Servidor SQL en la misma region
+resource "azurerm_mssql_server" "sql_server" {
+  name                         = "sql-ucb-server-formula1-${var.sufijo}"
+  resource_group_name          = azurerm_resource_group.rg.name
+  location                     = azurerm_resource_group.rg.location
+  version                      = "12.0"
+  administrator_login          = "franklin"
+  administrator_login_password = var.sql_admin_password
+  minimum_tls_version          = "1.2"
+}
