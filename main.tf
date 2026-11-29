@@ -31,3 +31,10 @@ resource "azurerm_storage_account" "storage" {
   account_kind             = "StorageV2"
   min_tls_version          = "TLS1_2"
 }
+
+# Contenedor RAW donde viven los CSV originales
+resource "azurerm_storage_container" "raw" {
+  name                  = "raw"
+  storage_account_name  = azurerm_storage_account.storage.name
+  container_access_type = "private"
+}
