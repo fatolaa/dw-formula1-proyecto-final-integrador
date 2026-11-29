@@ -9,3 +9,9 @@ variable "sufijo" {
   type        = string
   default     = "8018968"
 }
+
+variable "sql_admin_password" {
+  description = "Contrasena del administrador SQL (Terraform la pide al ejecutar, no se guarda en el repo)"
+  type        = string
+  sensitive   = true
+}
