@@ -178,3 +178,24 @@ FROM silver.results
 WHERE points < 0;
 
 DELETE FROM silver.results WHERE points < 0;
+
+-- ---------- pit_stops v2: deduplicar ----------
+-- Antes de correr pl_gold_hechos se detectaron 171 grupos (raceId, driverId, stop) repetidos,
+-- que romperian UNIQUE (race_sk, driver_sk, stop_number) en gold.fact_pit_stops.
+DROP TABLE IF EXISTS silver.pit_stops;
+
+WITH p AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY raceId, driverId, stop ORDER BY (SELECT 0)) AS rn
+    FROM bronze.pit_stops
+)
+SELECT
+    CAST(raceId AS INT)                              AS raceId,
+    CAST(driverId AS INT)                            AS driverId,
+    CAST(stop AS INT)                                AS stop,
+    CAST(lap AS INT)                                 AS lap,
+    TRY_CAST(NULLIF(time, '\N') AS TIME)             AS time,
+    TRY_CAST(NULLIF(duration, '\N') AS FLOAT)        AS duration_seg,
+    TRY_CAST(NULLIF(milliseconds, '\N') AS INT)      AS milliseconds
+INTO silver.pit_stops
+FROM p
+WHERE rn = 1;
