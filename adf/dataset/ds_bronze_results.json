@@ -1,0 +1,106 @@
+{
+	"name": "ds_bronze_results",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "resultId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "raceId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "driverId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "constructorId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "number",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "grid",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "position",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "positionText",
+				"type": "varchar"
+			},
+			{
+				"name": "positionOrder",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "points",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "laps",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "time",
+				"type": "time",
+				"scale": 7
+			},
+			{
+				"name": "milliseconds",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "fastestLap",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "rank",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "fastestLapTime",
+				"type": "time",
+				"scale": 7
+			},
+			{
+				"name": "fastestLapSpeed",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "statusId",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "bronze",
+			"table": "results"
+		}
+	}
+}
