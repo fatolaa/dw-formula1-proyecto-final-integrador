@@ -58,3 +58,24 @@ SELECT
     url
 INTO silver.drivers
 FROM bronze.drivers;
+
+-- ---------- constructors ----------
+DROP TABLE IF EXISTS silver.constructors;
+
+SELECT
+    CAST(constructorId AS INT) AS constructorId,
+    constructorRef,
+    name,
+    nationality,
+    url
+INTO silver.constructors
+FROM bronze.constructors;
+
+-- ---------- status ----------
+DROP TABLE IF EXISTS silver.status;
+
+SELECT
+    CAST(statusId AS INT) AS statusId,
+    status
+INTO silver.status
+FROM bronze.status;
