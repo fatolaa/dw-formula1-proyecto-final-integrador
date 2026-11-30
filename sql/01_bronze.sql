@@ -34,3 +34,59 @@ CREATE TABLE bronze.results (
     fastestLapSpeed VARCHAR(30),
     statusId        VARCHAR(20)
 );
+
+CREATE TABLE bronze.constructors (
+    constructorId  VARCHAR(20),
+    constructorRef VARCHAR(50),
+    name           VARCHAR(100),
+    nationality    VARCHAR(50),
+    url            VARCHAR(200)
+);
+
+CREATE TABLE bronze.drivers (
+    driverId    VARCHAR(20),
+    driverRef   VARCHAR(50),
+    number      VARCHAR(20),
+    code        VARCHAR(10),
+    forename    VARCHAR(50),
+    surname     VARCHAR(50),
+    dob         VARCHAR(20),
+    nationality VARCHAR(50),
+    url         VARCHAR(200)
+);
+
+CREATE TABLE bronze.status (
+    statusId VARCHAR(20),
+    status   VARCHAR(100)
+);
+
+CREATE TABLE bronze.races (
+    raceId      VARCHAR(20),
+    year        VARCHAR(10),
+    round       VARCHAR(10),
+    circuitId   VARCHAR(20),
+    name        VARCHAR(100),
+    date        VARCHAR(20),
+    time        VARCHAR(20),
+    url         VARCHAR(200),
+    fp1_date    VARCHAR(20),
+    fp1_time    VARCHAR(20),
+    fp2_date    VARCHAR(20),
+    fp2_time    VARCHAR(20),
+    fp3_date    VARCHAR(20),
+    fp3_time    VARCHAR(20),
+    quali_date  VARCHAR(20),
+    quali_time  VARCHAR(20),
+    sprint_date VARCHAR(20),
+    sprint_time VARCHAR(20)
+);
+
+CREATE TABLE bronze.pit_stops (
+    raceId       VARCHAR(20),
+    driverId     VARCHAR(20),
+    stop         VARCHAR(10),
+    lap          VARCHAR(10),
+    time         VARCHAR(20),
+    duration     VARCHAR(20),
+    milliseconds VARCHAR(20)
+);
