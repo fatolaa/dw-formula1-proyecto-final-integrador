@@ -168,3 +168,13 @@ SELECT
 INTO silver.results
 FROM r
 WHERE rn = 1;
+
+-- ---------- results v3: puntos negativos a cuarentena ----------
+-- ADF fallo en gold: CHECK constraint CK__fact_race__point__ (points >= 0).
+-- silver.results tenia 10 filas con points < 0 (minimo -25). Se mueven a quarantine_results.
+INSERT INTO silver.quarantine_results (raw_result_id, raw_race_id, raw_driver_id, raw_constructor_id, raw_points, quarantine_reason, _source_file)
+SELECT resultId, raceId, driverId, constructorId, points, 'puntos negativos', 'results.csv'
+FROM silver.results
+WHERE points < 0;
+
+DELETE FROM silver.results WHERE points < 0;
