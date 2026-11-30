@@ -1,0 +1,140 @@
+status_sk,status_id,status_description,status_category,is_finished_flag
+1,1,"Finished","Finished",True
+2,2,"Disqualified","Accident",False
+3,3,"Accident","Accident",False
+4,4,"Collision","Accident",False
+5,5,"Engine","Mechanical",False
+6,6,"Gearbox","Mechanical",False
+7,7,"Transmission","Mechanical",False
+8,8,"Clutch","Mechanical",False
+9,9,"Hydraulics","Mechanical",False
+10,10,"Electrical","Mechanical",False
+11,11,"+1 Lap","Finished",True
+12,12,"+2 Laps","Finished",True
+13,13,"+3 Laps","Finished",True
+14,14,"+4 Laps","Finished",True
+15,15,"+5 Laps","Finished",True
+16,16,"+6 Laps","Finished",True
+17,17,"+7 Laps","Finished",True
+18,18,"+8 Laps","Finished",True
+19,19,"+9 Laps","Finished",True
+20,20,"Spun off","Accident",False
+21,21,"Radiator","Mechanical",False
+22,22,"Suspension","Mechanical",False
+23,23,"Brakes","Mechanical",False
+24,24,"Differential","Mechanical",False
+25,25,"Overheating","Mechanical",False
+26,26,"Mechanical","Mechanical",False
+27,27,"Tyre","Other",False
+28,28,"Driver Seat","Other",False
+29,29,"Puncture","Mechanical",False
+30,30,"Driveshaft","Mechanical",False
+31,31,"Retired","Other",False
+32,32,"Fuel pressure","Mechanical",False
+33,33,"Front wing","Other",False
+34,34,"Water pressure","Mechanical",False
+35,35,"Refuelling","Mechanical",False
+36,36,"Wheel","Mechanical",False
+37,37,"Throttle","Mechanical",False
+38,38,"Steering","Mechanical",False
+39,39,"Technical","Mechanical",False
+40,40,"Electronics","Other",False
+41,41,"Broken wing","Other",False
+42,42,"Heat shield fire","Other",False
+43,43,"Exhaust","Mechanical",False
+44,44,"Oil leak","Mechanical",False
+45,45,"+11 Laps","Finished",True
+46,46,"Wheel rim","Mechanical",False
+47,47,"Water leak","Mechanical",False
+48,48,"Fuel pump","Mechanical",False
+49,49,"Track rod","Other",False
+50,50,"+17 Laps","Finished",True
+51,51,"Oil pressure","Mechanical",False
+52,128,"+42 Laps","Finished",True
+53,53,"+13 Laps","Finished",True
+54,54,"Withdrew","Other",False
+55,55,"+12 Laps","Finished",True
+56,56,"Engine fire","Mechanical",False
+57,129,"Engine misfire","Mechanical",False
+58,58,"+26 Laps","Finished",True
+59,59,"Tyre puncture","Mechanical",False
+60,60,"Out of fuel","Mechanical",False
+61,61,"Wheel nut","Mechanical",False
+62,62,"Not classified","Other",False
+63,63,"Pneumatics","Mechanical",False
+64,64,"Handling","Other",False
+65,65,"Rear wing","Other",False
+66,66,"Fire","Other",False
+67,67,"Wheel bearing","Mechanical",False
+68,68,"Physical","Other",False
+69,69,"Fuel system","Mechanical",False
+70,70,"Oil line","Mechanical",False
+71,71,"Fuel rig","Mechanical",False
+72,72,"Launch control","Other",False
+73,73,"Injured","Other",False
+74,74,"Fuel","Mechanical",False
+75,75,"Power loss","Mechanical",False
+76,76,"Vibrations","Mechanical",False
+77,77,"107% Rule","Other",False
+78,78,"Safety","Mechanical",False
+79,79,"Drivetrain","Mechanical",False
+80,80,"Ignition","Mechanical",False
+81,81,"Did not qualify","Other",False
+82,82,"Injury","Other",False
+83,83,"Chassis","Other",False
+84,84,"Battery","Mechanical",False
+85,85,"Stalled","Other",False
+86,86,"Halfshaft","Other",False
+87,87,"Crankshaft","Other",False
+88,88,"+10 Laps","Finished",True
+89,89,"Safety concerns","Mechanical",False
+90,90,"Not restarted","Other",False
+91,91,"Alternator","Mechanical",False
+92,92,"Underweight","Other",False
+93,93,"Safety belt","Mechanical",False
+94,94,"Oil pump","Mechanical",False
+95,95,"Fuel leak","Mechanical",False
+96,96,"Excluded","Other",False
+97,97,"Did not prequalify","Other",False
+98,98,"Injection","Other",False
+99,99,"Distributor","Other",False
+100,100,"Driver unwell","Other",False
+101,101,"Turbo","Mechanical",False
+102,102,"CV joint","Other",False
+103,103,"Water pump","Mechanical",False
+104,104,"Fatal accident","Accident",False
+105,105,"Spark plugs","Other",False
+106,106,"Fuel pipe","Mechanical",False
+107,107,"Eye injury","Other",False
+108,108,"Oil pipe","Mechanical",False
+109,109,"Axle","Other",False
+110,110,"Water pipe","Mechanical",False
+111,111,"+14 Laps","Finished",True
+112,112,"+15 Laps","Finished",True
+113,113,"+25 Laps","Finished",True
+114,114,"+18 Laps","Finished",True
+115,115,"+22 Laps","Finished",True
+116,116,"+16 Laps","Finished",True
+117,117,"+24 Laps","Finished",True
+118,118,"+29 Laps","Finished",True
+119,119,"+23 Laps","Finished",True
+120,120,"+21 Laps","Finished",True
+121,121,"Magneto","Other",False
+122,122,"+44 Laps","Finished",True
+123,123,"+30 Laps","Finished",True
+124,124,"+19 Laps","Finished",True
+125,125,"+46 Laps","Finished",True
+126,126,"Supercharger","Other",False
+127,127,"+20 Laps","Finished",True
+128,130,"Collision damage","Accident",False
+129,131,"Power Unit","Mechanical",False
+130,132,"ERS","Other",False
+131,133,"+49 Laps","Finished",True
+132,134,"+38 Laps","Finished",True
+133,135,"Brake duct","Other",False
+134,136,"Seat","Other",False
+135,137,"Damage","Mechanical",False
+136,138,"Debris","Other",False
+137,139,"Illness","Other",False
+138,140,"Undertray","Other",False
+139,141,"Cooling system","Mechanical",False
