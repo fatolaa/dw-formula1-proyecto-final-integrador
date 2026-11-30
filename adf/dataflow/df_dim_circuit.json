@@ -1,0 +1,37 @@
+{
+	"name": "df_dim_circuit",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "circuits"
+						}
+					},
+					"name": "srcCircuits"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_gold_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "dim_circuit"
+						}
+					},
+					"name": "sinkDimCircuit"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(circuitId as integer, circuitRef as string, name as string, location as string, country as string, lat as double, lng as double, alt as integer, url as string), allowSchemaDrift: true, validateSchema: false, isolationLevel: 'READ_UNCOMMITTED', format: 'table') ~> srcCircuits",
+				"srcCircuits sink(allowSchemaDrift: true, validateSchema: false, deletable: false, insertable: true, updateable: false, upsertable: false, recreate: false, truncate: false, format: 'table', preSQLs: ['DELETE FROM gold.dim_circuit'], skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true, errorHandlingOption: 'stopOnFirstError', mapColumn(circuit_id = circuitId, circuit_ref = circuitRef, circuit_name = name, location, country, latitude = lat, longitude = lng, altitude_m = alt)) ~> sinkDimCircuit"
+			]
+		}
+	}
+}

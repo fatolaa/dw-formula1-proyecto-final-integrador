@@ -1,0 +1,39 @@
+{
+	"name": "df_dim_status",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "status"
+						}
+					},
+					"name": "srcStatus"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_gold_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "dim_status"
+						}
+					},
+					"name": "sinkDimStatus"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(statusId as integer, status as string), allowSchemaDrift: true, validateSchema: false, isolationLevel: 'READ_UNCOMMITTED', format: 'table') ~> srcStatus",
+				"srcStatus derive(status_category = iif(status == 'Finished' || startsWith(status, '+'), 'Finished', iif(rlike(status, '(?i)(accident|collision|spun off|crash|fatal|disqualified)'), 'Accident', iif(rlike(status, '(?i)(engine|gearbox|transmission|clutch|hydraulics|electrical|brakes|suspension|radiator|overheating|oil|water|fuel|turbo|exhaust|wheel|puncture|mechanical|power|driveshaft|throttle|ignition|battery|pneumatics|differential|vibrations|steering|drivetrain|cooling|alternator|damage|technical|safety)'), 'Mechanical', 'Other')))) ~> clasificarEstado",
+				"clasificarEstado derive(is_finished = iif(status_category == 'Finished', true(), false())) ~> marcarFinalizado",
+				"marcarFinalizado sink(allowSchemaDrift: true, validateSchema: false, deletable: false, insertable: true, updateable: false, upsertable: false, recreate: false, truncate: false, format: 'table', preSQLs: ['DELETE FROM gold.dim_status'], skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true, errorHandlingOption: 'stopOnFirstError', mapColumn(status_id = statusId, status_description = status, status_category, is_finished_flag = is_finished)) ~> sinkDimStatus"
+			]
+		}
+	}
+}
