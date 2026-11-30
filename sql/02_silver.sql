@@ -79,3 +79,18 @@ SELECT
     status
 INTO silver.status
 FROM bronze.status;
+
+-- ---------- races ----------
+DROP TABLE IF EXISTS silver.races;
+
+SELECT
+    CAST(raceId AS INT)                        AS raceId,
+    CAST(year AS INT)                          AS year,
+    CAST(round AS INT)                         AS round,
+    CAST(circuitId AS INT)                     AS circuitId,
+    name,
+    TRY_CAST(NULLIF(date, '\N') AS DATE)       AS date,
+    TRY_CAST(NULLIF(time, '\N') AS TIME)       AS time,
+    url
+INTO silver.races
+FROM bronze.races;
