@@ -1,0 +1,38 @@
+{
+	"name": "df_dim_date",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "races"
+						}
+					},
+					"name": "srcFechas"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_gold_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "dim_date"
+						}
+					},
+					"name": "sinkDimDate"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(race_date as date), allowSchemaDrift: true, validateSchema: false, isolationLevel: 'READ_UNCOMMITTED', query: 'SELECT DISTINCT [date] AS race_date FROM silver.races WHERE [date] IS NOT NULL', format: 'query') ~> srcFechas",
+				"srcFechas derive(date_sk = year(race_date) * 10000 + month(race_date) * 100 + dayOfMonth(race_date), full_date = race_date, year_num = toShort(year(race_date)), decade = concat(toString(year(race_date) - year(race_date) % 10), 's'), quarter_num = toInteger(ceil(month(race_date) / 3.0)), month_num = toInteger(month(race_date)), month_name = toString(race_date, 'MMMM'), day_of_week = toString(race_date, 'EEEE')) ~> derivarFecha",
+				"derivarFecha sink(allowSchemaDrift: true, validateSchema: false, deletable: false, insertable: true, updateable: false, upsertable: false, recreate: false, truncate: false, format: 'table', preSQLs: ['DELETE FROM gold.dim_date'], skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true, errorHandlingOption: 'stopOnFirstError', mapColumn(date_sk, full_date, year = year_num, decade, quarter = quarter_num, month = month_num, month_name, day_of_week)) ~> sinkDimDate"
+			]
+		}
+	}
+}

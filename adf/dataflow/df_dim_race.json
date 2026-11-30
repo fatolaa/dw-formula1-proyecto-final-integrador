@@ -1,0 +1,38 @@
+{
+	"name": "df_dim_race",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "races"
+						}
+					},
+					"name": "srcRaces"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_gold_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "dim_race"
+						}
+					},
+					"name": "sinkDimRace"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(raceId as integer, year as integer, round as integer, circuitId as integer, name as string, date as date, time as string, url as string), allowSchemaDrift: true, validateSchema: false, isolationLevel: 'READ_UNCOMMITTED', format: 'table') ~> srcRaces",
+				"srcRaces filter(!isNull(date)) ~> filtrarFechas",
+				"filtrarFechas sink(allowSchemaDrift: true, validateSchema: false, deletable: false, insertable: true, updateable: false, upsertable: false, recreate: false, truncate: false, format: 'table', preSQLs: ['DELETE FROM gold.dim_race'], skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true, errorHandlingOption: 'stopOnFirstError', mapColumn(race_id = raceId, season_year = year, round_number = round, race_name = name, race_date = date, race_time_utc = time)) ~> sinkDimRace"
+			]
+		}
+	}
+}
