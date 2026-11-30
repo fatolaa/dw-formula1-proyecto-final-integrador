@@ -1,5 +1,7 @@
 -- Capa SILVER (version 2): los \N de bronze se convierten a NULL antes del CAST
-CREATE SCHEMA silver;
+-- (el esquema silver ya fue creado antes)
+
+DROP TABLE IF EXISTS silver.results;
 
 SELECT
     CAST(NULLIF(resultId, '\N') AS INT)         AS resultId,
