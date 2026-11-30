@@ -1,0 +1,57 @@
+{
+	"name": "ds_bronze_circuits",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "circuitId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "circuitRef",
+				"type": "varchar"
+			},
+			{
+				"name": "name",
+				"type": "varchar"
+			},
+			{
+				"name": "location",
+				"type": "varchar"
+			},
+			{
+				"name": "country",
+				"type": "varchar"
+			},
+			{
+				"name": "lat",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "lng",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "alt",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "url",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "bronze",
+			"table": "circuits"
+		}
+	}
+}
