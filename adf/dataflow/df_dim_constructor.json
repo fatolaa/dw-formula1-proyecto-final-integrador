@@ -1,0 +1,38 @@
+{
+	"name": "df_dim_constructor",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "constructors"
+						}
+					},
+					"name": "srcConstructors"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_gold_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "dim_constructor"
+						}
+					},
+					"name": "sinkDimConstructor"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(constructorId as integer, constructorRef as string, name as string, nationality as string, url as string), allowSchemaDrift: true, validateSchema: false, isolationLevel: 'READ_UNCOMMITTED', format: 'table') ~> srcConstructors",
+				"srcConstructors derive(nationality_clean = iif(isNull(nationality), 'Unknown', nationality)) ~> limpiarNacionalidad",
+				"limpiarNacionalidad sink(allowSchemaDrift: true, validateSchema: false, deletable: false, insertable: true, updateable: false, upsertable: false, recreate: false, truncate: false, format: 'table', preSQLs: ['DELETE FROM gold.dim_constructor'], skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true, errorHandlingOption: 'stopOnFirstError', mapColumn(constructor_id = constructorId, constructor_ref = constructorRef, constructor_name = name, nationality = nationality_clean)) ~> sinkDimConstructor"
+			]
+		}
+	}
+}

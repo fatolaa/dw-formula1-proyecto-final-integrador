@@ -1,0 +1,38 @@
+{
+	"name": "df_dim_driver",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "drivers"
+						}
+					},
+					"name": "srcDrivers"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_gold_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "dim_driver"
+						}
+					},
+					"name": "sinkDimDriver"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(driverId as integer, driverRef as string, number as integer, code as string, forename as string, surname as string, dob as date, nationality as string, url as string), allowSchemaDrift: true, validateSchema: false, isolationLevel: 'READ_UNCOMMITTED', format: 'table') ~> srcDrivers",
+				"srcDrivers derive(full_name = concat(forename, ' ', surname), nationality_clean = iif(isNull(nationality), 'Unknown', nationality)) ~> derivarNombre",
+				"derivarNombre sink(allowSchemaDrift: true, validateSchema: false, deletable: false, insertable: true, updateable: false, upsertable: false, recreate: false, truncate: false, format: 'table', preSQLs: ['DELETE FROM gold.dim_driver'], skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true, errorHandlingOption: 'stopOnFirstError', mapColumn(driver_id = driverId, driver_ref = driverRef, permanent_number = number, driver_code = code, forename, surname, full_name, dob, nationality = nationality_clean)) ~> sinkDimDriver"
+			]
+		}
+	}
+}
