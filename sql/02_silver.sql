@@ -131,3 +131,40 @@ SELECT
 INTO silver.drivers
 FROM d
 WHERE rn = 1;
+
+-- ---------- results v2: cuarentena y deduplicar ----------
+-- bronze.results (27562 filas) tiene 803 resultId repetidos. Las repetidas van a silver.quarantine_results
+-- y silver.results conserva una fila por resultId (26759).
+INSERT INTO silver.quarantine_results (raw_result_id, raw_race_id, raw_driver_id, raw_constructor_id, raw_points, quarantine_reason, _source_file)
+SELECT resultId, raceId, driverId, constructorId, points, 'resultId duplicado', 'results.csv'
+FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY resultId ORDER BY (SELECT 0)) AS rn FROM bronze.results) x
+WHERE rn > 1;
+
+DROP TABLE IF EXISTS silver.results;
+
+WITH r AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY resultId ORDER BY (SELECT 0)) AS rn
+    FROM bronze.results
+)
+SELECT
+    CAST(NULLIF(resultId, '\N') AS INT)          AS resultId,
+    CAST(NULLIF(raceId, '\N') AS INT)            AS raceId,
+    CAST(NULLIF(driverId, '\N') AS INT)          AS driverId,
+    CAST(NULLIF(constructorId, '\N') AS INT)     AS constructorId,
+    TRY_CAST(NULLIF(number, '\N') AS INT)        AS number,
+    CAST(NULLIF(grid, '\N') AS INT)              AS grid,
+    TRY_CAST(NULLIF(position, '\N') AS INT)      AS position,
+    positionText,
+    CAST(NULLIF(positionOrder, '\N') AS INT)     AS positionOrder,
+    CAST(NULLIF(points, '\N') AS FLOAT)          AS points,
+    CAST(NULLIF(laps, '\N') AS INT)              AS laps,
+    NULLIF(time, '\N')                           AS time,
+    TRY_CAST(NULLIF(milliseconds, '\N') AS INT)  AS milliseconds,
+    TRY_CAST(NULLIF(fastestLap, '\N') AS INT)    AS fastestLap,
+    TRY_CAST(NULLIF(rank, '\N') AS INT)          AS rank,
+    NULLIF(fastestLapTime, '\N')                 AS fastestLapTime,
+    TRY_CAST(NULLIF(fastestLapSpeed, '\N') AS FLOAT) AS fastestLapSpeed,
+    CAST(NULLIF(statusId, '\N') AS INT)          AS statusId
+INTO silver.results
+FROM r
+WHERE rn = 1;
