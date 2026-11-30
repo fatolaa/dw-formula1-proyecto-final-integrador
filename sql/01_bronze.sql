@@ -8,9 +8,9 @@ CREATE TABLE bronze.circuits (
     name        VARCHAR(100),
     location    VARCHAR(100),
     country     VARCHAR(50),
-    lat         FLOAT,
-    lng         FLOAT,
-    alt         INT,
+    lat         VARCHAR(30),
+    lng         VARCHAR(30),
+    alt         VARCHAR(20),
     url         VARCHAR(200)
 );
 
