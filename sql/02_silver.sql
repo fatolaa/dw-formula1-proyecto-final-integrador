@@ -108,3 +108,26 @@ SELECT
     TRY_CAST(NULLIF(milliseconds, '\N') AS INT)      AS milliseconds
 INTO silver.pit_stops
 FROM bronze.pit_stops;
+
+-- ---------- drivers v2: deduplicar ----------
+-- ADF fallo en gold: "Violation of UNIQUE KEY ... duplicate key value is (286)".
+-- bronze.drivers (874 filas) tenia 13 driverId repetidos; se conserva una fila por driverId (861).
+DROP TABLE IF EXISTS silver.drivers;
+
+WITH d AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY driverId ORDER BY (SELECT 0)) AS rn
+    FROM bronze.drivers
+)
+SELECT
+    CAST(driverId AS INT)                 AS driverId,
+    driverRef,
+    TRY_CAST(NULLIF(number, '\N') AS INT) AS number,
+    NULLIF(code, '\N')                    AS code,
+    forename,
+    surname,
+    TRY_CAST(NULLIF(dob, '\N') AS DATE)   AS dob,
+    nationality,
+    url
+INTO silver.drivers
+FROM d
+WHERE rn = 1;
