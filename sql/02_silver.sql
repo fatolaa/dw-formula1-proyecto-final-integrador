@@ -24,3 +24,20 @@ SELECT
     CAST(NULLIF(statusId, '\N') AS INT)         AS statusId
 INTO silver.results
 FROM bronze.results;
+
+-- ---------- circuits ----------
+-- v1 fallaba: 'N/A' en alt no se puede convertir a INT. Se usa TRY_CAST.
+DROP TABLE IF EXISTS silver.circuits;
+
+SELECT
+    CAST(circuitId AS INT)        AS circuitId,
+    circuitRef,
+    name,
+    location,
+    country,
+    TRY_CAST(lat AS FLOAT)        AS lat,
+    TRY_CAST(lng AS FLOAT)        AS lng,
+    TRY_CAST(alt AS INT)          AS alt,
+    url
+INTO silver.circuits
+FROM bronze.circuits;
