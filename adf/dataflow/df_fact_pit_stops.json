@@ -1,0 +1,38 @@
+{
+	"name": "df_fact_pit_stops",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "pit_stops"
+						}
+					},
+					"name": "srcPits"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_gold_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "fact_pit_stops"
+						}
+					},
+					"name": "sinkFactPits"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(race_sk as integer, date_sk as integer, driver_sk as integer, constructor_sk as integer, circuit_sk as integer, stop_number as integer, lap_number as integer, duration_ms as integer), allowSchemaDrift: true, validateSchema: false, isolationLevel: 'READ_UNCOMMITTED', query: 'SELECT dr.race_sk, dt.date_sk, dd.driver_sk, dc.constructor_sk, ci.circuit_sk, p.stop AS stop_number, p.lap AS lap_number, p.milliseconds AS duration_ms FROM silver.pit_stops p JOIN gold.dim_race dr ON dr.race_id = p.raceId JOIN gold.dim_date dt ON dt.full_date = dr.race_date JOIN gold.dim_driver dd ON dd.driver_id = p.driverId JOIN silver.races sr ON sr.raceId = p.raceId JOIN gold.dim_circuit ci ON ci.circuit_id = sr.circuitId JOIN (SELECT raceId, driverId, MIN(constructorId) AS constructorId FROM silver.results GROUP BY raceId, driverId) rs ON rs.raceId = p.raceId AND rs.driverId = p.driverId JOIN gold.dim_constructor dc ON dc.constructor_id = rs.constructorId WHERE p.milliseconds > 0', format: 'query') ~> srcPits",
+				"srcPits derive(duration_sec = toDecimal(duration_ms / 1000.0, 8, 3)) ~> calcularSegundos",
+				"calcularSegundos sink(allowSchemaDrift: true, validateSchema: false, deletable: false, insertable: true, updateable: false, upsertable: false, recreate: false, truncate: false, format: 'table', preSQLs: ['DELETE FROM gold.fact_pit_stops'], skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true, errorHandlingOption: 'stopOnFirstError', mapColumn(race_sk, date_sk, driver_sk, constructor_sk, circuit_sk, stop_number, lap_number, duration_ms, duration_sec)) ~> sinkFactPits"
+			]
+		}
+	}
+}
