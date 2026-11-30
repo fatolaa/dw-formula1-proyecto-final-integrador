@@ -41,3 +41,20 @@ SELECT
     url
 INTO silver.circuits
 FROM bronze.circuits;
+
+-- ---------- drivers ----------
+-- v1 fallaba: '\N' en number. Se usa TRY_CAST y NULLIF.
+DROP TABLE IF EXISTS silver.drivers;
+
+SELECT
+    CAST(driverId AS INT)               AS driverId,
+    driverRef,
+    TRY_CAST(NULLIF(number, '\N') AS INT) AS number,
+    NULLIF(code, '\N')                  AS code,
+    forename,
+    surname,
+    TRY_CAST(NULLIF(dob, '\N') AS DATE) AS dob,
+    nationality,
+    url
+INTO silver.drivers
+FROM bronze.drivers;
