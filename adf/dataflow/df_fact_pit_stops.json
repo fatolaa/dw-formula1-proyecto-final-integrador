@@ -6,11 +6,8 @@
 			"sources": [
 				{
 					"dataset": {
-						"referenceName": "ds_silver_tabla",
-						"type": "DatasetReference",
-						"parameters": {
-							"tabla": "pit_stops"
-						}
+						"referenceName": "ds_silver_pit_stops",
+						"type": "DatasetReference"
 					},
 					"name": "srcPits"
 				}
@@ -18,11 +15,8 @@
 			"sinks": [
 				{
 					"dataset": {
-						"referenceName": "ds_gold_tabla",
-						"type": "DatasetReference",
-						"parameters": {
-							"tabla": "fact_pit_stops"
-						}
+						"referenceName": "ds_gold_fact_pit_stops",
+						"type": "DatasetReference"
 					},
 					"name": "sinkFactPits"
 				}

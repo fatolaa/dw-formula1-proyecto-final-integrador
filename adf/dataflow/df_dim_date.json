@@ -6,11 +6,8 @@
 			"sources": [
 				{
 					"dataset": {
-						"referenceName": "ds_silver_tabla",
-						"type": "DatasetReference",
-						"parameters": {
-							"tabla": "races"
-						}
+						"referenceName": "ds_silver_races",
+						"type": "DatasetReference"
 					},
 					"name": "srcFechas"
 				}
@@ -18,11 +15,8 @@
 			"sinks": [
 				{
 					"dataset": {
-						"referenceName": "ds_gold_tabla",
-						"type": "DatasetReference",
-						"parameters": {
-							"tabla": "dim_date"
-						}
+						"referenceName": "ds_gold_dim_date",
+						"type": "DatasetReference"
 					},
 					"name": "sinkDimDate"
 				}
