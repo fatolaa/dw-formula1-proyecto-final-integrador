@@ -20,7 +20,7 @@
 						"type": "DataFlowReference"
 					},
 					"integrationRuntime": {
-						"referenceName": "ir_dataflow",
+						"referenceName": "ir-dataflow-ttl",
 						"type": "IntegrationRuntimeReference"
 					},
 					"compute": {
@@ -55,7 +55,7 @@
 						"type": "DataFlowReference"
 					},
 					"integrationRuntime": {
-						"referenceName": "ir_dataflow",
+						"referenceName": "ir-dataflow-ttl",
 						"type": "IntegrationRuntimeReference"
 					},
 					"compute": {
@@ -90,7 +90,7 @@
 						"type": "DataFlowReference"
 					},
 					"integrationRuntime": {
-						"referenceName": "ir_dataflow",
+						"referenceName": "ir-dataflow-ttl",
 						"type": "IntegrationRuntimeReference"
 					},
 					"compute": {
@@ -125,7 +125,7 @@
 						"type": "DataFlowReference"
 					},
 					"integrationRuntime": {
-						"referenceName": "ir_dataflow",
+						"referenceName": "ir-dataflow-ttl",
 						"type": "IntegrationRuntimeReference"
 					},
 					"compute": {
@@ -160,7 +160,7 @@
 						"type": "DataFlowReference"
 					},
 					"integrationRuntime": {
-						"referenceName": "ir_dataflow",
+						"referenceName": "ir-dataflow-ttl",
 						"type": "IntegrationRuntimeReference"
 					},
 					"compute": {
@@ -195,7 +195,7 @@
 						"type": "DataFlowReference"
 					},
 					"integrationRuntime": {
-						"referenceName": "ir_dataflow",
+						"referenceName": "ir-dataflow-ttl",
 						"type": "IntegrationRuntimeReference"
 					},
 					"compute": {
