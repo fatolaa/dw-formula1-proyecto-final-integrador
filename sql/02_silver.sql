@@ -94,3 +94,17 @@ SELECT
     url
 INTO silver.races
 FROM bronze.races;
+
+-- ---------- pit_stops ----------
+DROP TABLE IF EXISTS silver.pit_stops;
+
+SELECT
+    CAST(raceId AS INT)                              AS raceId,
+    CAST(driverId AS INT)                            AS driverId,
+    CAST(stop AS INT)                                AS stop,
+    CAST(lap AS INT)                                 AS lap,
+    TRY_CAST(NULLIF(time, '\N') AS TIME)             AS time,
+    TRY_CAST(NULLIF(duration, '\N') AS FLOAT)        AS duration_seg,
+    TRY_CAST(NULLIF(milliseconds, '\N') AS INT)      AS milliseconds
+INTO silver.pit_stops
+FROM bronze.pit_stops;
