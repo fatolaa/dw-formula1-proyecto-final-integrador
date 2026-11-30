@@ -1,0 +1,38 @@
+{
+	"name": "df_fact_race_results",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "results"
+						}
+					},
+					"name": "srcResultados"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_gold_tabla",
+						"type": "DatasetReference",
+						"parameters": {
+							"tabla": "fact_race_results"
+						}
+					},
+					"name": "sinkFactResults"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(result_id as integer, race_sk as integer, date_sk as integer, driver_sk as integer, constructor_sk as integer, circuit_sk as integer, status_sk as integer, grid_position as integer, final_position as integer, position_order as integer, points as double, laps_completed as integer, race_time_ms as integer, fastest_lap_time as string, fastest_lap_speed_kph as double, is_finished_flag as boolean, positions_gained as integer, driver_age_at_race as decimal(4,1)), allowSchemaDrift: true, validateSchema: false, isolationLevel: 'READ_UNCOMMITTED', query: 'SELECT r.resultId AS result_id, dr.race_sk, dt.date_sk, dd.driver_sk, dc.constructor_sk, ci.circuit_sk, ds.status_sk, r.grid AS grid_position, r.position AS final_position, r.positionOrder AS position_order, r.points, r.laps AS laps_completed, r.milliseconds AS race_time_ms, r.fastestLapTime AS fastest_lap_time, r.fastestLapSpeed AS fastest_lap_speed_kph, ds.is_finished_flag, CASE WHEN r.grid > 0 AND r.position IS NOT NULL THEN r.grid - r.position END AS positions_gained, CAST(DATEDIFF(day, dd.dob, dr.race_date) / 365.25 AS DECIMAL(4,1)) AS driver_age_at_race FROM silver.results r JOIN gold.dim_race dr ON dr.race_id = r.raceId JOIN gold.dim_date dt ON dt.full_date = dr.race_date JOIN gold.dim_driver dd ON dd.driver_id = r.driverId JOIN gold.dim_constructor dc ON dc.constructor_id = r.constructorId JOIN silver.races sr ON sr.raceId = r.raceId JOIN gold.dim_circuit ci ON ci.circuit_id = sr.circuitId JOIN gold.dim_status ds ON ds.status_id = r.statusId', format: 'query') ~> srcResultados",
+				"srcResultados derive(is_win = iif(position_order == 1, 1, 0), is_podium = iif(position_order <= 3, 1, 0), is_dnf = iif(is_finished_flag == true(), 0, 1), fastest_lap_ms = iif(isNull(fastest_lap_time), toInteger(null()), toInteger(round((toInteger(split(fastest_lap_time, ':')[1]) * 60 + toDouble(split(fastest_lap_time, ':')[2])) * 1000)))) ~> calcularMedidas",
+				"calcularMedidas sink(allowSchemaDrift: true, validateSchema: false, deletable: false, insertable: true, updateable: false, upsertable: false, recreate: false, truncate: false, format: 'table', preSQLs: ['DELETE FROM gold.fact_race_results'], skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true, errorHandlingOption: 'stopOnFirstError', mapColumn(result_id, race_sk, date_sk, driver_sk, constructor_sk, circuit_sk, status_sk, grid_position, final_position, position_order, points, laps_completed, race_time_ms, fastest_lap_ms, fastest_lap_speed_kph, is_win, is_podium, is_dnf, positions_gained, driver_age_at_race)) ~> sinkFactResults"
+			]
+		}
+	}
+}
