@@ -74,6 +74,9 @@
 				}
 			}
 		],
+		"folder": {
+			"name": "Bronze"
+		},
 		"annotations": []
 	}
 }

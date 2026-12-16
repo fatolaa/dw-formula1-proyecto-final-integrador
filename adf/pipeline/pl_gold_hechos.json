@@ -23,10 +23,6 @@
 						"referenceName": "ir-dataflow-ttl",
 						"type": "IntegrationRuntimeReference"
 					},
-					"compute": {
-						"coreCount": 8,
-						"computeType": "General"
-					},
 					"traceLevel": "Fine"
 				}
 			},
@@ -58,14 +54,13 @@
 						"referenceName": "ir-dataflow-ttl",
 						"type": "IntegrationRuntimeReference"
 					},
-					"compute": {
-						"coreCount": 8,
-						"computeType": "General"
-					},
 					"traceLevel": "Fine"
 				}
 			}
 		],
+		"folder": {
+			"name": "Gold"
+		},
 		"annotations": []
 	}
 }
